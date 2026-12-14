@@ -1,7 +1,7 @@
 # Hatman Portfolio
 
 A minimal, blazing-fast, personal portfolio built with modern tech and straight-up personality.  
-Showcasing the work, thoughts, and chaos of [Hatman](https://x.com/WhoTFIsHatman) — Senior Software Developer, code whisperer, and digital cowboy.
+Showcasing the work, thoughts, and chaos of [Hatman](https://x.com/hatman) — Senior Software Developer, code whisperer, and digital cowboy.
 
 ---
 
