@@ -66,25 +66,25 @@ const Footer: React.FC = () => {
           {/* Quick Links */}
           <div className="flex flex-wrap justify-center gap-6 text-sm">
             <button
-              onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => document.getElementById('about')?.scrollIntoView()}
               className="text-netflix-lightgray hover:text-white transition-colors duration-300 font-montserrat"
             >
               About
             </button>
             <button
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => document.getElementById('projects')?.scrollIntoView()}
               className="text-netflix-lightgray hover:text-white transition-colors duration-300 font-montserrat"
             >
               Projects
             </button>
             <button
-              onClick={() => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => document.getElementById('experience')?.scrollIntoView()}
               className="text-netflix-lightgray hover:text-white transition-colors duration-300 font-montserrat"
             >
               Experience
             </button>
             <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => document.getElementById('contact')?.scrollIntoView()}
               className="text-netflix-lightgray hover:text-white transition-colors duration-300 font-montserrat"
             >
               Contact
@@ -97,7 +97,7 @@ const Footer: React.FC = () => {
             Built with <Heart size={16} className="mx-2 text-netflix-red" /> using React & Tailwind CSS
           </p>
           <p className="text-netflix-lightgray/60 text-xs mt-2 font-montserrat">
-            © 2024 Hatman. All rights reserved.
+            © {new Date().getFullYear()} Hatman. All rights reserved.
           </p>
         </div>
       </div>

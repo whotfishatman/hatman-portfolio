@@ -3,17 +3,8 @@ import { Download, Code, Database, Cloud, Zap } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 const About: React.FC = () => {
-  const handleResumeDownload = () => {
-    // Create a mock PDF download
-    const link = document.createElement('a');
-    link.href = '#';
-    link.download = 'Hatman_Resume.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
-  const skillIcons: Record<string, any> = {
+  const skillIcons: Record<string, typeof Code> = {
     'Backend Development': Code,
     'Databases': Database,
     'Cloud & DevOps': Cloud,
@@ -44,11 +35,11 @@ const About: React.FC = () => {
             ))}
 
             <button
-              onClick={handleResumeDownload}
+              onClick={() => window.print()}
               className="inline-flex items-center bg-netflix-red hover:bg-red-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 font-montserrat"
             >
               <Download size={20} className="mr-2" />
-              Download Resume
+              Print or save profile
             </button>
           </div>
 

@@ -1,101 +1,36 @@
-import React, { useState } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
-import ScrollableRow from './ScrollableRow';
-import ProjectModal from './ProjectModal';
-import { portfolioData } from '../data/portfolioData';
+import { ArrowUpRight, Github, Layers, Terminal } from 'lucide-react';
+import { portfolioData as data } from '../data/portfolioData';
 
-const Projects: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<any>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+const repositories = [
+  { name: "Explain Like I’m Dumb", slug: 'explain-like-i-m-dumb', icon: Layers,
+    summary: 'Explore one idea at five levels of detail, from a simple explanation to a technical breakdown.' },
+  { name: 'Hatman Portfolio', slug: 'hatman-portfolio', icon: Terminal,
+    summary: 'The source behind this site, built with React, TypeScript, Vite and Tailwind CSS.' }
+];
 
-  const openModal = (project: any) => {
-    setSelectedProject(project);
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setSelectedProject(null);
-  };
-
+export default function Projects() {
   return (
-    <section id="projects" className="py-16 bg-netflix-black">
-      <ScrollableRow title="Featured Projects">
-        {portfolioData.projects.map((project) => (
-          <div
-            key={project.id}
-            className="flex-shrink-0 bg-netflix-gray rounded-lg overflow-hidden w-80 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl group cursor-pointer"
-            onClick={() => openModal(project)}
-          >
-            <div className="relative overflow-hidden">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <span className="text-white font-semibold font-montserrat">Click to View Details</span>
-              </div>
-            </div>
-
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-white mb-3 group-hover:text-netflix-red transition-colors duration-300 font-montserrat">
-                {project.title}
-              </h3>
-              <p className="text-netflix-lightgray text-sm mb-4 leading-relaxed font-montserrat">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.tech.slice(0, 3).map((tech, index) => (
-                  <span
-                    key={index}
-                    className="bg-netflix-red/20 text-netflix-red px-2 py-1 rounded text-xs font-medium font-montserrat"
-                  >
-                    {tech}
-                  </span>
-                ))}
-                {project.tech.length > 3 && (
-                  <span className="text-netflix-lightgray text-xs px-2 py-1 font-montserrat">
-                    +{project.tech.length - 3} more
-                  </span>
-                )}
-              </div>
-
-              <div className="flex gap-2">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center text-netflix-lightgray hover:text-white text-sm transition-colors duration-300 font-montserrat"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <Github size={16} className="mr-1" />
-                  Code
-                </a>
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center text-netflix-lightgray hover:text-netflix-red text-sm transition-colors duration-300 font-montserrat"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <ExternalLink size={16} className="mr-1" />
-                  Demo
-                </a>
-              </div>
-            </div>
-          </div>
+    <section id="projects" className="wrap">
+      <h2 className="text-2xl font-bold mb-6">Selected projects</h2>
+      <div className="grid md:grid-cols-2 gap-5">
+        {repositories.map(({ name, slug, icon: Icon, summary }) => (
+          <a key={slug} className="repo" href={data.social.github + '/' + slug}>
+            <div className="flex justify-between"><Icon size={32}/><ArrowUpRight/></div>
+            <h3 className="text-xl font-bold mt-8">{name}</h3>
+            <p className="text-neutral-300 mt-2">{summary}</p>
+            <span className="flex gap-2 items-center mt-6 text-sm"><Github size={16}/> View on GitHub</span>
+          </a>
         ))}
-      </ScrollableRow>
-
-      <ProjectModal
-        project={selectedProject}
-        isOpen={isModalOpen}
-        onClose={closeModal}
-      />
+      </div>
+      <h3 className="text-xl font-bold mt-12 mb-4">Banking projects</h3>
+      {data.projects.map(project => (
+        <details key={project.id} className="border-t border-neutral-700 py-4">
+          <summary className="cursor-pointer font-semibold hover:text-red-400">{project.title}</summary>
+          <p className="my-4 max-w-3xl text-neutral-300">{project.longDescription}</p>
+          <ul className="list-disc pl-6">{project.features.map(item => <li key={item}>{item}</li>)}</ul>
+          <p className="mt-4 text-sm text-red-300">{project.tech.join(' · ')}</p>
+        </details>
+      ))}
     </section>
   );
-};
-
-export default Projects;
+}

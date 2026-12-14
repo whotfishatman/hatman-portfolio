@@ -66,9 +66,6 @@ export const portfolioData = {
       description: "A comprehensive microservices-based banking platform that handles core banking operations including account management, transactions, and reporting.",
       longDescription: "BankFlow Pro is a complete reimagining of traditional banking systems. Built from the ground up using microservices architecture, it can handle millions of transactions per day while maintaining 99.99% uptime. The system features real-time fraud detection, automated compliance reporting, and seamless integration with third-party financial services.",
       tech: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Docker", "AWS"],
-      image: "https://images.pexels.com/photos/3182834/pexels-photo-3182834.jpeg?auto=compress&cs=tinysrgb&w=800",
-      github: "https://github.com/whotfishatman/bankflow-pro",
-      demo: "#",
       features: [
         "Real-time transaction processing",
         "Fraud detection with ML",
@@ -82,9 +79,6 @@ export const portfolioData = {
       description: "High-throughput payment processing system built with Apache Kafka for real-time transaction streaming and processing.",
       longDescription: "PaymentStream processes over 100,000 payments per minute using event-driven architecture. The system ensures transaction consistency across multiple services while providing real-time analytics and monitoring capabilities.",
       tech: ["Java", "Kafka", "Spring Boot", "Redis", "Docker"],
-      image: "https://images.pexels.com/photos/3182836/pexels-photo-3182836.jpeg?auto=compress&cs=tinysrgb&w=800",
-      github: "https://github.com/whotfishatman/paymentstream",
-      demo: "#",
       features: [
         "Event-driven architecture",
         "Real-time analytics",
@@ -98,9 +92,6 @@ export const portfolioData = {
       description: "Complete AWS-based infrastructure for banking applications with auto-scaling, monitoring, and disaster recovery.",
       longDescription: "A production-ready cloud infrastructure solution that provides the foundation for modern banking applications. Features include automated deployments, comprehensive monitoring, and multi-region disaster recovery.",
       tech: ["AWS", "Docker", "Kubernetes", "Terraform", "Monitoring"],
-      image: "https://images.pexels.com/photos/3182837/pexels-photo-3182837.jpeg?auto=compress&cs=tinysrgb&w=800",
-      github: "https://github.com/whotfishatman/cloudbank-infra",
-      demo: "#",
       features: [
         "Auto-scaling groups",
         "Multi-region deployment",
@@ -114,9 +105,6 @@ export const portfolioData = {
       description: "Enterprise-grade API gateway with advanced security features, rate limiting, and comprehensive analytics for banking APIs.",
       longDescription: "SecureAPI Gateway provides a robust, secure entry point for all banking services. It includes advanced features like OAuth2 integration, rate limiting, request/response transformation, and detailed analytics.",
       tech: ["Java", "Spring Gateway", "OAuth2", "JWT", "Redis"],
-      image: "https://images.pexels.com/photos/3182840/pexels-photo-3182840.jpeg?auto=compress&cs=tinysrgb&w=800",
-      github: "https://github.com/whotfishatman/secure-gateway",
-      demo: "#",
       features: [
         "OAuth2 & JWT security",
         "Rate limiting & throttling",

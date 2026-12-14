@@ -1,4 +1,3 @@
-import React from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import TechStack from './components/TechStack';
@@ -14,9 +13,9 @@ function App() {
       <Navigation />
       <main>
         <Hero />
+        <Projects />
         <TechStack />
         <Experience />
-        <Projects />
         <About />
         <Contact />
       </main>

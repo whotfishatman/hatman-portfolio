@@ -1,16 +1,16 @@
 import React from 'react';
-import { Calendar, Users, TrendingUp } from 'lucide-react';
-import ScrollableRow from './ScrollableRow';
+import { Calendar, TrendingUp } from 'lucide-react';
+import CardGrid from './CardGrid';
 import { portfolioData } from '../data/portfolioData';
 
 const Experience: React.FC = () => {
   return (
     <section id="experience" className="py-16 bg-netflix-black">
-      <ScrollableRow title="Professional Experience">
+      <CardGrid title="Professional Experience">
         {portfolioData.experience.map((exp) => (
           <div
             key={exp.id}
-            className="flex-shrink-0 bg-gradient-to-br from-netflix-gray to-netflix-gray/80 rounded-lg p-6 w-80 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl group cursor-pointer"
+            className="flex-shrink-0 bg-gradient-to-br from-netflix-gray to-netflix-gray/80 rounded-lg p-6 w-80 transition-all duration-300 transform hover:shadow-2xl group"
           >
             <div className="mb-4">
               <h3 className="text-xl font-bold text-white mb-2 font-montserrat group-hover:text-netflix-red transition-colors duration-300">
@@ -56,7 +56,7 @@ const Experience: React.FC = () => {
             </div>
           </div>
         ))}
-      </ScrollableRow>
+      </CardGrid>
     </section>
   );
 };

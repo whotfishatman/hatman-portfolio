@@ -1,63 +1,42 @@
-import React from 'react';
-import { ChevronDown } from 'lucide-react';
-import { portfolioData } from '../data/portfolioData';
+import { ArrowDown, BookOpen } from 'lucide-react';
+import { portfolioData as data } from '../data/portfolioData';
 
-const Hero: React.FC = () => {
-  const scrollToNextSection = () => {
-    const nextSection = document.getElementById('tech-stack');
-    nextSection?.scrollIntoView({ behavior: 'smooth' });
-  };
-
+export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-netflix-black via-netflix-gray to-netflix-black overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-netflix-red/20 to-transparent animate-pulse"></div>
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-netflix-red/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="relative z-10 text-center px-4 sm:px-8 max-w-4xl mx-auto">
-        <div className="animate-slide-up">
-          <h1 className="text-6xl sm:text-8xl font-black text-white mb-4 font-montserrat tracking-tight">
-            {portfolioData.hero.name}
-          </h1>
-          <h2 className="text-2xl sm:text-4xl font-medium text-netflix-lightgray mb-6 font-montserrat">
-            {portfolioData.hero.title}
-          </h2>
-          <p className="text-lg sm:text-xl text-netflix-lightgray mb-8 max-w-2xl mx-auto leading-relaxed font-montserrat">
-            {portfolioData.hero.tagline}
-          </p>
-          <p className="text-base sm:text-lg text-netflix-lightgray/80 mb-12 font-montserrat">
-            {portfolioData.hero.bio}
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in">
-          <button
-            onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-            className="bg-netflix-red hover:bg-red-700 text-white px-8 py-3 rounded-md font-semibold text-lg transition-all duration-300 transform hover:scale-105 font-montserrat"
-          >
-            View My Work
-          </button>
-          <button
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="border-2 border-white text-white hover:bg-white hover:text-netflix-black px-8 py-3 rounded-md font-semibold text-lg transition-all duration-300 transform hover:scale-105 font-montserrat"
-          >
-            Get In Touch
-          </button>
+    <section id="home" className="hero">
+      <div>
+        <p className="eyebrow">{data.hero.title}</p>
+        <h1>{data.hero.name}<span>.</span></h1>
+        <p className="max-w-lg text-lg text-neutral-300">
+          I’ve spent 8+ years building banking software. I turn legacy systems into smaller services with Java and Spring Boot.
+        </p>
+        <div className="flex flex-wrap gap-3 mt-8">
+          <a className="action" href="#projects">View projects <ArrowDown size={18}/></a>
+          <a className="action secondary" href={data.social.medium}><BookOpen size={18}/> Writing</a>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <button
-        onClick={scrollToNextSection}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/60 hover:text-white transition-colors duration-300 animate-bounce"
-      >
-        <ChevronDown size={32} />
-      </button>
+      <svg aria-hidden="true" viewBox="0 0 500 440" className="portrait">
+        <defs>
+          <linearGradient id="sun" x2="0" y2="1">
+            <stop stopColor="#ff4937"/><stop offset="1" stopColor="#950015"/>
+          </linearGradient>
+          <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse">
+            <path d="M0 0H6" stroke="#141414" strokeOpacity=".45"/>
+          </pattern>
+        </defs>
+        <circle cx="250" cy="220" r="203" fill="url(#sun)"/>
+        <circle cx="250" cy="220" r="203" fill="url(#lines)"/>
+        <g fill="#141414">
+          <path d="M0 440L48 381 160 326 121 269 184 279 163 174 338 167 320 277 390 256 351 326 464 383 500 440Z"/>
+          <g transform="rotate(-9 250 180)">
+            <path d="M135 178L170 69Q175 53 201 59L257 74 316 65Q333 63 339 81L368 181Z"/>
+            <ellipse cx="250" cy="181" rx="217" ry="24"/>
+            <path fill="#a2151b" d="M145 149Q249 166 361 145L364 158Q246 177 141 157Z"/>
+          </g>
+        </g>
+        <path fill="#ff4439" d="M184 219L236 230 211 232ZM266 226L319 206 291 225ZM167 200L187 240 179 234ZM324 229L304 282 317 267ZM144 286L237 386 186 314ZM368 277L267 398 325 315Z"/>
+        <path fill="#343434" d="M188 257L250 233 311 247 251 243ZM194 269L250 249 302 258 250 257ZM204 281L250 264 294 270 250 272Z"/>
+      </svg>
     </section>
   );
-};
-
-export default Hero;
+}

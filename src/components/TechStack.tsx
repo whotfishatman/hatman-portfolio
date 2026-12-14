@@ -1,15 +1,15 @@
 import React from 'react';
-import ScrollableRow from './ScrollableRow';
+import CardGrid from './CardGrid';
 import { portfolioData } from '../data/portfolioData';
 
 const TechStack: React.FC = () => {
   return (
     <section id="tech-stack" className="py-16 bg-netflix-black">
-      <ScrollableRow title="Tech Stack">
+      <CardGrid title="Tech Stack">
         {portfolioData.techStack.map((tech, index) => (
           <div
             key={index}
-            className="flex-shrink-0 bg-netflix-gray hover:bg-netflix-gray/80 rounded-lg p-6 w-64 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl group cursor-pointer"
+            className="flex-shrink-0 bg-netflix-gray hover:bg-netflix-gray/80 rounded-lg p-6 w-64 transition-all duration-300 transform hover:shadow-2xl group"
           >
             <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
               {tech.icon}
@@ -28,7 +28,7 @@ const TechStack: React.FC = () => {
             </p>
           </div>
         ))}
-      </ScrollableRow>
+      </CardGrid>
     </section>
   );
 };
